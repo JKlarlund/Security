@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option go_package = "/proto";
+
+service SecureChannel{
+
+  rpc RequestPublicInformation(Empty) returns (publicInformation) {}
+
+  rpc SendEncrypted(EncryptedMessage) returns (Ack) {}
+
+}
+
+
+message Empty{}
+
+message EncryptedMessage{
+  bytes R = 1;
+  bytes S = 2;
+}
+
+message Ack{
+  bool success = 1;
+}
+
+ message publicInformation{
+    bytes base = 1;
+    bytes prime = 2;
+    bytes pk = 3;
+ }
